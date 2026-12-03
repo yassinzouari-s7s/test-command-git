@@ -1,44 +1,47 @@
+#include <vector>
+#include <algorithm>
+
 class Solution {
 public:
-    vector<int> twoSum(vector<int>& nums, int target) {
-
-        vector<int> copie = nums;
-        sort(copie.begin(), copie.end());
+    std::vector<int> twoSum(std::vector<int>& nums, int target) {
+        std::vector<int> copie = nums;
+        std::sort(copie.begin(), copie.end());
 
         int Conflict = 1;
         int a, b;
 
         for (int i = 0; i < copie.size(); i++) {
             bool test = true;
+        bool found = false;
+        int a = 0, b = 0;
+        int n = static_cast<int>(copie.size());
+
+        for (int i = 0; i < n && !found; i++) {
             int j = i + 1;
-
-            while (test && j < copie.size()) {
-
-                if (copie[i] + copie[j] == target) {
-                    test = false;
-                    b = copie[j];
+            while (j < n) {
+                long long sum = static_cast<long long>(copie[i]) + copie[j];
+                if (sum == target) {
                     a = copie[i];
-                    m = 0;
+                    b = copie[j];
+                    found = true;
+                    break;
                 }
-                else if (copie[i] + copie[j] > target) {
-                    test = false;
+                if (sum > target) {
+                    break;
                 }
-                else {
-                    j++;
-                }
+                j++;
             }
+        }
 
-            if (m == 0) break;
+        if (!found) {
+            return {};
         }
 
         int q = -1, s = -1;
-
-        for (int i = 0; i < nums.size(); i++) {
-
+        for (int i = 0; i < static_cast<int>(nums.size()); i++) {
             if (nums[i] == a && q == -1) {
                 q = i;
-            }
-            else if (nums[i] == b && s == -1) {
+            } else if (nums[i] == b && s == -1) {
                 s = i;
             }
         }
