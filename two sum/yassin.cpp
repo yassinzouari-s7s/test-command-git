@@ -7,7 +7,7 @@ public:
         std::vector<int> copie = nums;
         std::sort(copie.begin(), copie.end());
 
-        int Conflict = 1;
+        int se = 1;
         int a, b;
 
         for (int i = 0; i < copie.size(); i++) {
